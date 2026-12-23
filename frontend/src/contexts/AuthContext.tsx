@@ -10,6 +10,7 @@ import {
 import { useRouter } from "next/navigation";
 import type { User } from "@/types/auth";
 import { authApi } from "@/lib/api/authApi";
+import { DEMO_MODE } from "@/demo/config";
 
 interface AuthContextType {
   user: User | null;
@@ -34,6 +35,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   // Initialize auth state on mount
   useEffect(() => {
+    // The demo signs every visitor in, so shared links open straight away
+    if (DEMO_MODE) sessionStorage.setItem("access_token", "demo");
+
     const token = sessionStorage.getItem("access_token");
     if (!token) {
       setIsAuthenticated(false);
@@ -67,6 +71,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const logout = () => {
+    if (DEMO_MODE) {
+      router.replace("/");
+      return;
+    }
     sessionStorage.removeItem("access_token");
     sessionStorage.removeItem("refresh_token");
     sessionStorage.removeItem("mfa_challenge_token");

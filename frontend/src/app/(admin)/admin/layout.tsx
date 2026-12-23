@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog";
+import { DemoBanner } from "@/demo/DemoBanner";
+import { DEMO_MODE } from "@/demo/config";
 
 export default function AdminLayout({
   children,
@@ -45,13 +47,21 @@ export default function AdminLayout({
     }
   }, [isAuthenticated, isAdmin, isLoading, router]);
 
-  const navigation = [
+  const allPages = [
     { name: "Overview", href: "/admin", icon: LayoutDashboard },
     { name: "Users", href: "/admin/users", icon: Users },
     { name: "Roles & Permissions", href: "/admin/roles", icon: UserCog },
     { name: "Audit Logs", href: "/admin/audit-logs", icon: FileText },
     { name: "System Config", href: "/admin/system-config", icon: Settings },
   ];
+
+  // Audit logs and system config have no backend yet, so the demo leaves them out
+  const navigation = DEMO_MODE
+    ? allPages.filter(
+        (page) =>
+          !["/admin/audit-logs", "/admin/system-config"].includes(page.href),
+      )
+    : allPages;
 
   const handleLogout = () => {
     setUserMenuOpen(false);
@@ -116,7 +126,8 @@ export default function AdminLayout({
           <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
             {navigation.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              // The static demo serves paths with a trailing slash
+              const isActive = pathname.replace(/(.)\/$/, "$1") === item.href;
               return (
                 <Link
                   key={item.name}
@@ -212,6 +223,7 @@ export default function AdminLayout({
 
       {/* Main Content */}
       <div className="lg:pl-64">
+        {DEMO_MODE && <DemoBanner />}
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-slate-800/95 backdrop-blur-xl border-b border-slate-700">
           <div className="flex items-center justify-between px-6 py-4">

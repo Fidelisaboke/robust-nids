@@ -10,6 +10,9 @@ import {
   Network,
   ArrowRight,
 } from "lucide-react";
+import { DEMO_MODE } from "@/demo/config";
+
+const ENTRY_HREF = DEMO_MODE ? "/dashboard" : "/login";
 
 export default function HomePage() {
   const features = [
@@ -45,10 +48,10 @@ export default function HomePage() {
             <span className="text-xl font-bold text-white">NIDS</span>
           </div>
           <Link
-            href="/login"
+            href={ENTRY_HREF}
             className="px-6 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all"
           >
-            Sign In
+            {DEMO_MODE ? "View demo" : "Sign In"}
           </Link>
         </div>
       </header>
@@ -74,10 +77,10 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/login"
+                href={ENTRY_HREF}
                 className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all group"
               >
-                Get Started
+                {DEMO_MODE ? "View demo" : "Get Started"}
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -141,17 +144,20 @@ export default function HomePage() {
             className="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-12 text-center"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready to Secure Your Network?
+              {DEMO_MODE
+                ? "Explore the dashboard"
+                : "Ready to Secure Your Network?"}
             </h2>
             <p className="text-blue-100 text-lg mb-8">
-              Join thousands of organizations protecting their infrastructure
-              with NIDS
+              {DEMO_MODE
+                ? "A final-year project on network intrusion detection, with sample data."
+                : "Join thousands of organizations protecting their infrastructure with NIDS"}
             </p>
             <Link
-              href="/login"
+              href={ENTRY_HREF}
               className="inline-flex items-center justify-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition-all"
             >
-              Sign In Now
+              {DEMO_MODE ? "View demo" : "Sign In Now"}
               <ArrowRight className="ml-2 w-5 h-5" />
             </Link>
           </motion.div>

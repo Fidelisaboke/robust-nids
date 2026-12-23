@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:demo": "NEXT_PUBLIC_DEMO_MODE=true next dev --turbopack",
     "build": "next build --turbopack",
+    "build:demo": "NEXT_PUBLIC_DEMO_MODE=true NEXT_PUBLIC_API_BASE_URL= next build --turbopack",
     "start": "next start",
     "lint": "eslint"
   },
