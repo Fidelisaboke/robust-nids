@@ -1,0 +1,6 @@
+{
+  "baseline_normal": 0.9987541763406761,
+  "baseline_adversarial": 0.03850300323425227,
+  "robust_normal": 0.9986692338184495,
+  "robust_adversarial": 1.0
+}

@@ -25,6 +25,7 @@ import {
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { useAuth } from "@/contexts/AuthContext";
+import { DEMO_MODE } from "@/demo/config";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -92,7 +93,7 @@ export default function AdminDashboardPage() {
     },
   ];
 
-  const quickActions = [
+  const allActions = [
     {
       title: "User Management",
       description: "View and manage all system users",
@@ -137,6 +138,14 @@ export default function AdminDashboardPage() {
       href: "/admin/users",
     },
   ];
+
+  // Audit logs and system config have no backend yet, so the demo leaves them out
+  const quickActions = DEMO_MODE
+    ? allActions.filter(
+        (action) =>
+          !["/admin/audit-logs", "/admin/system-config"].includes(action.href),
+      )
+    : allActions;
 
   const getColorClasses = (color: string) => {
     const colors: Record<string, { text: string; bg: string; border: string }> =

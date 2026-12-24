@@ -1,4 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import { DEMO_MODE } from "@/demo/config";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -10,6 +11,14 @@ export const apiClient = axios.create({
   },
   withCredentials: true, // Support HttpOnly cookies
 });
+
+// The static demo has no backend, so requests are answered from saved data
+if (DEMO_MODE) {
+  apiClient.defaults.adapter = async (config) => {
+    const { demoAdapter } = await import("@/demo/adapter");
+    return demoAdapter(config);
+  };
+}
 
 // Request interceptor to add auth token
 apiClient.interceptors.request.use(
@@ -67,7 +76,7 @@ apiClient.interceptors.response.use(
         // Refresh failed, clear tokens and redirect to login
         sessionStorage.clear();
         if (typeof window !== "undefined") {
-          window.location.href = "/login";
+          window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/login`;
         }
         return Promise.reject(refreshError);
       }

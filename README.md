@@ -22,9 +22,11 @@ inference and adversarial training with a Next.js dashboard for visualisation, a
 
 ### Project Demo
 
-[![Project Demo Video](https://img.shields.io/badge/Demo-Watch%20Video-red?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/1DnNM1S5rsN5DvzcCnfIQlFhbnGz_p85t/view?usp=sharing)
+**[Try the click-through demo](https://fidelisaboke.github.io/robust-nids/)**: the dashboard with sample data, no sign-up needed. It has no backend, so no live traffic is analysed.
 
-*You can [watch the full project walkthrough and demonstration on Google Drive](https://drive.google.com/file/d/1DnNM1S5rsN5DvzcCnfIQlFhbnGz_p85t/view?usp=sharing).*
+[![Project Demo Video](https://img.shields.io/badge/Demo-Watch%20Video-red?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/19-9CfpbLC-658zoKobTvqF0spPRYVu77/view?usp=sharing)
+
+*You can [watch the full project walkthrough and demonstration on Google Drive](https://drive.google.com/file/d/19-9CfpbLC-658zoKobTvqF0spPRYVu77/view?usp=sharing).*
 
 For more information, see [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md)
 

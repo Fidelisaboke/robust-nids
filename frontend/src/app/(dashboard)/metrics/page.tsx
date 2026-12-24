@@ -14,6 +14,7 @@ import { useAdversarialReport } from "@/hooks/useNids";
 import { useMemo } from "react";
 import { AlertsTimeChart } from "./components/AlertsTimeChart";
 import { AdversarialReportChart } from "./components/AdversarialReportChart";
+import { DEMO_MODE } from "@/demo/config";
 
 // Types for metrics and summary
 interface Metric {
@@ -53,7 +54,7 @@ export default function MetricsPage() {
       {
         label: "Total Alerts",
         value: totalAlerts.toLocaleString(),
-        change: "+15%",
+        change: DEMO_MODE ? "" : "+15%",
         trend: "up",
         icon: Activity,
         description: "All time",
@@ -138,12 +139,14 @@ export default function MetricsPage() {
               >
                 <div className="flex items-center justify-between mb-4">
                   <Icon className="w-8 h-8 text-blue-400" />
-                  <span
-                    className={`flex items-center text-sm ${metric.trend === "up" ? "text-green-400" : "text-red-400"}`}
-                  >
-                    <TrendIcon className="w-4 h-4 mr-1" />
-                    {metric.change}
-                  </span>
+                  {metric.change && (
+                    <span
+                      className={`flex items-center text-sm ${metric.trend === "up" ? "text-green-400" : "text-red-400"}`}
+                    >
+                      <TrendIcon className="w-4 h-4 mr-1" />
+                      {metric.change}
+                    </span>
+                  )}
                 </div>
                 <p className="text-3xl font-bold text-white mb-2">
                   {metric.value}

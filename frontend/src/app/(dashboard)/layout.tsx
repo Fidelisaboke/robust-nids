@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog";
+import { DemoBanner } from "@/demo/DemoBanner";
+import { DEMO_MODE } from "@/demo/config";
 
 export default function DashboardLayout({
   children,
@@ -101,7 +103,8 @@ export default function DashboardLayout({
           <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
             {navigation.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              // The static demo serves paths with a trailing slash
+              const isActive = pathname.replace(/(.)\/$/, "$1") === item.href;
               return (
                 <Link
                   key={item.name}
@@ -207,6 +210,7 @@ export default function DashboardLayout({
 
       {/* Main Content */}
       <div className="lg:pl-64">
+        {DEMO_MODE && <DemoBanner />}
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-slate-800/95 backdrop-blur-xl border-b border-slate-700">
           <div className="flex items-center justify-between px-6 py-4">
